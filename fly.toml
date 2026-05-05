@@ -1,0 +1,19 @@
+app = "mentor-bot"
+primary_region = "fra"
+
+[build]
+
+[env]
+  DB_PATH = "/data/mentor.db"
+
+# Persistent volume для SQLite — данные не теряются при деплое
+[mounts]
+  source      = "mentor_data"
+  destination = "/data"
+
+# Это не веб-сервис, поэтому http_service не нужен.
+# Бот работает как background worker через polling.
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
